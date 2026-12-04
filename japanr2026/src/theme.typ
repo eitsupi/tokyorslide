@@ -12,21 +12,21 @@
 
 #let deck-header(self) = {
   if self.store.title != none {
-    block(width: 100%, inset: (top: 0.8em, x: 2.0em))[
+    block(width: 100%, inset: (top: 0.7em, x: 1.7em))[
       #grid(
         columns: (auto, 1fr),
         column-gutter: 0.5em,
         align: horizon,
         rect(width: 5pt, height: 1.25em, radius: 2pt, fill: accent),
-        text(size: 1.2em, weight: "bold", fill: ink, self.store.title),
+        text(size: 30pt, weight: "bold", fill: ink, self.store.title),
       )
     ]
   }
 }
 
 #let deck-footer(self) = {
-  set text(size: 10pt, fill: muted)
-  block(width: 100%, inset: (bottom: 0.7em, x: 2.0em))[
+  set text(size: 11pt, fill: muted)
+  block(width: 100%, inset: (bottom: 0.6em, x: 1.7em))[
     #grid(
       columns: (1fr, auto),
       align: (left, right),
@@ -56,7 +56,7 @@
   ),
   config-page(
     fill: paper,
-    margin: (top: 3.3em, bottom: 1.9em, x: 2.0em),
+    margin: (top: 2.9em, bottom: 1.6em, x: 1.7em),
   ),
   config-store(
     navigation: none,

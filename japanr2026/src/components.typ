@@ -37,18 +37,18 @@
   image(path, height: height, width: width, fit: "contain"),
 ))
 
-#let small(body) = text(size: 0.68em, fill: muted, body)
+#let small(body) = text(size: 0.8em, fill: ink, body)
 
 #let src(label, url) = link(url, text(fill: accent, label))
 
-#let refs(body) = place(bottom + left, dy: -0.2em, text(size: 10.5pt, fill: muted, body))
+#let refs(body) = place(bottom + left, dy: -0.1em, text(size: 11pt, fill: muted, body))
 
 #let code(body) = block(
   width: 100%,
   fill: code-bg,
   radius: 6pt,
   inset: (x: 0.8em, y: 0.65em),
-  text(size: 0.78em, fill: rgb("#e8ecef"), body),
+  text(size: 0.9em, fill: rgb("#e8ecef"), body),
 )
 
 #let node(body, sub: none, color: accent) = block(
@@ -58,16 +58,16 @@
   radius: 6pt,
   inset: (x: 0.5em, y: 0.45em),
   align(center, [
-    #text(size: 0.82em, weight: "bold", fill: ink, body)
+    #text(size: 0.95em, weight: "bold", fill: ink, body)
     #if sub != none {
       v(0.05em)
-      text(size: 0.62em, fill: muted, sub)
+      text(size: 0.8em, fill: ink, sub)
     }
   ]),
 )
 
 #let rarrow = align(center + horizon, text(size: 1.0em, fill: accent, [→]))
-#let darrow(label: none) = align(center, text(size: 0.8em, fill: accent, if label == none [↓] else [↓ #label]))
+#let darrow(label: none) = align(center, text(size: 0.9em, fill: accent, if label == none [↓] else [↓ #label]))
 
 #let row-table(..xs, ratio: (0.22fr, 0.78fr), gutter: 0.95em) = grid(
   columns: ratio,

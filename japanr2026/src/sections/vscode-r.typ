@@ -4,72 +4,45 @@
 
 #section-title([vscode-R])
 
-#slide(title: [ターミナルのarfと連携])[
-  #cols(
-    shot("/japanr2026/assets/vscode-r-jgd-jdv.png", height: 13.5em),
-    [
-      #text(size: 0.9em, [VS CodeでRを使うための拡張機能])
-      #v(0.4em)
-      #items(
-        [Rへのコード送信],
-        [補完・診断],
-        [プロットやデータの表示
-          #sub-items(
-            [プロット：jgd],
-            [データ：jdv（拡張のプレリリース）],
-          )],
-      )
-    ],
-    ratio: (1.1fr, 0.9fr),
-    align: horizon,
-  )
-  #refs[#src([REditorSupport/vscode-R], "https://github.com/REditorSupport/vscode-R")]
-]
-
 #slide(title: [2026年のvscode-R])[
+  #set text(size: 0.92em)
   #row-table(
-    ratio: (0.22fr, 0.78fr),
-    key([3.0.0 #small[9/27]]), [`sess` パッケージで通信を作り直し、jgd対応],
-    key([3.2.0 #small[10/15]]), [arfを使うR Interactive（実験的、Linux/macOS）],
-    key([3.4.0 #small[11/9]]), [jgdなどを専用ライブラリに入れられるように],
-    key([プレリリース], color: muted), [R InteractiveのWindows対応、jdv],
+    ratio: (0.36fr, 0.64fr),
+    gutter: 0.7em,
+    key([2026-09-27 3.0.0]), [sess・jgd],
+    key([2026-11-09 3.4.0]), [jgdを拡張専用ライブラリへ],
+    key([3.6.0に向けて], color: muted), [データビューアーをjdvに置き換え中],
   )
   #refs[#src([CHANGELOG], "https://github.com/REditorSupport/vscode-R/blob/main/CHANGELOG.md") · #src([Releases], "https://github.com/REditorSupport/vscode-R/releases")]
 ]
 
-#slide(title: [Rとのつなぎ方])[
-  #set block(spacing: 0.3em)
-  #cols(
-    [
-      #text(size: 0.9em, weight: "bold", fill: muted, [ターミナル連携])
-      #v(0.2em)
-      #node([VS Code], sub: [ターミナルにコードを送る], color: muted)
-      #darrow()
-      #node([R / radian / arf], sub: [Rの中の `sess` がワークスペースを返す], color: muted)
-    ],
-    [
-      #text(size: 0.9em, weight: "bold", fill: accent, [R Interactive（3.2.0〜、実験的）])
-      #v(0.2em)
-      #node([VS Code], sub: [Interactiveウィンドウ])
-      #darrow()
-      #node([arf], sub: [別プロセスなので再接続できる], color: warm)
-    ],
-  )
-  #v(0.5em)
-  #small[IPCを有効にした既存のarfにも接続できる（Windowsはプレリリース）]
-  #refs[#src([R Interactiveのドキュメント], "https://reditorsupport.github.io/vscode-R/features/r-interactive")]
+#slide(title: [sess：RとVS Codeの通信])[
+  #key([3.0.0：ファイル監視からローカルのIPCへ])
+  #block(inset: (left: 0.8em), [ターミナルのRの中でsessが動き、#linebreak()変数一覧などをVS Codeに返す])
+  #v(0.8em)
+  #key([計画中：通信にarf IPCも選べるように], color: warm)
+  #refs[#src([vscode-R \#1859], "https://github.com/REditorSupport/vscode-R/issues/1859")]
 ]
 
-#slide(title: [ツール間のつながり])[
+#slide(title: [vscode-Rでプロットとデータを見る])[
+  #shot("/japanr2026/assets/vscode-r-plot-table.png", height: 8.8em)
+  #v(0.4em)
   #grid(
-    columns: (0.42fr, auto, 0.58fr),
-    row-gutter: 1.2em,
-    column-gutter: 0.7em,
-    align: horizon,
-    key([rd2qmd、r-documentation-rs]), rarrow, [arfのHelpブラウザ],
-    key([arfのIPC・headless]), rarrow, [vscode-RのR Interactive、arf.nvim],
-    key([arfのheadless]), rarrow, [jgdのE2Eテスト],
-    key([jgd、jdv]), rarrow, [vscode-Rのプロット・データ表示],
+    columns: (1fr, 1fr),
+    align: top,
+    align(center, [#key([jgd])：プロット]),
+    align(center, [#key([jdv])：データ]),
   )
-  #refs[#src([grantmcdermott/jgd], "https://github.com/grantmcdermott/jgd") · #src([eitsupi/jdv], "https://github.com/eitsupi/jdv")]
+  #refs[#src([REditorSupport/vscode-R], "https://github.com/REditorSupport/vscode-R")]
+]
+
+#slide(title: [renvのプロジェクトでプロットを見る])[
+  #text([jgdが必要なら、同意を得て拡張専用ライブラリへ])
+  #block(inset: (left: 0.8em), [→ #key([renvのプロジェクトライブラリはそのまま])])
+  #v(0.8em)
+  #key([計画中：sessの通信もarf IPCで], color: warm)
+  #block(inset: (left: 0.8em), [arf経由なら、通信に processx・later・jsonlite が不要])
+  #v(0.4em)
+  #small[jgdの管理導入は3.4.0]
+  #refs[#src([vscode-R \#1907], "https://github.com/REditorSupport/vscode-R/pull/1907") · #src([\#1859], "https://github.com/REditorSupport/vscode-R/issues/1859") · #src([sessのDESCRIPTION], "https://github.com/REditorSupport/vscode-R/blob/main/sess/DESCRIPTION")]
 ]
