@@ -1,26 +1,17 @@
-#set text(
-  lang: "ja",
-  size: 20pt,
-  fill: rgb("#f5f6f2"),
-  font: "Noto Sans CJK JP",
-)
-#set par(leading: 0.90em)
-
 #import "@preview/touying:0.8.0": *
-#import "theme.typ": deck-theme
-#import "components.typ": *
+#import "theme.typ": deck-theme, ink
+
+#set text(lang: "ja", size: 22pt, fill: ink, font: "Noto Sans CJK JP")
+#set par(leading: 0.75em)
+#show raw: set text(font: ("DejaVu Sans Mono", "Noto Sans CJK JP"))
 
 #show: deck-theme.with(
   config-info(
     title: [arfとvscode-R],
-    short-title: [arfとvscode-R],
     author: [\@eitsupi],
     date: [Japan.R 2026 · 2026-12-05],
   ),
 )
-
-#set text(size: 20pt)
-#show raw: set text(font: ("DejaVu Sans Mono", "Noto Sans CJK JP"))
 
 #include "sections/intro.typ"
 #include "sections/arf.typ"

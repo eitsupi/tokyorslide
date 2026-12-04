@@ -1,44 +1,40 @@
+#import "@preview/touying:0.8.0": *
 #import "../theme.typ": *
 #import "../components.typ": *
-#import "../slide-components.typ": *
-#import "@preview/touying:0.8.0": *
 
-#section-title([], [arfのHelpブラウザ])
+#section-title([Helpブラウザ])
 
-#slide(title: [felpに着想を得たHelpブラウザ])[
-  #shot("/japanr2026/assets/arf-02-help-browser.png", height: 10.4em)
-  #v(0.2em)
-  #caption([`:help` でインストール済みパッケージのヘルプをまとめてあいまい検索])
-  #v(0.15em)
-  #note([元ネタは直前に発表されたatusyさんのfelpパッケージ。ターミナルでヘルプを探して読めるのが便利すぎた。])
-  #sources([#source([atusy/felp], "https://github.com/atusy/felp")])
+#slide(title: [Helpブラウザ])[
+  #shot("/japanr2026/assets/arf-02-help-browser.png", height: 13.5em)
+  #v(0.3em)
+  #align(center, text(size: 0.85em, [`:help` でインストール済みパッケージのヘルプをあいまい検索]))
+  #refs[参考：#src([atusy/felp], "https://github.com/atusy/felp")]
 ]
 
-#slide(title: [ヘルプページの表示])[
-  #shot("/japanr2026/assets/arf-03-help-topic.png", height: 15.0em)
-  #v(0.2em)
-  #caption([RdをMarkdownに変換して表示。リンクを辿る、ページ内検索、戻るにも対応（0.6.0〜）])
+#slide(title: [ヘルプページ])[
+  #shot("/japanr2026/assets/arf-03-help-topic.png", height: 13.5em)
+  #v(0.3em)
+  #align(center, text(size: 0.85em, [リンク移動、ページ内検索、戻る（0.6.0〜）]))
 ]
 
-#slide(title: [ヘルプが表示されるまで])[
+#slide(title: [RdをMarkdownに変換])[
+  #v(0.3em)
   #grid(
-    columns: (1fr, auto, 1fr, auto, 1fr, auto, 0.8fr),
+    columns: (0.9fr, auto, 1.3fr, auto, 1fr, auto, 0.7fr),
     column-gutter: 0.35em,
     align: horizon,
-    node([インストール済み#linebreak()パッケージ], sub: [索引 + ヘルプDB]),
-    arrow(),
-    node([r-documentation-rs], sub: [ヘルプDBをRustで読み#linebreak()Rdの構文木に], color: warm),
-    arrow(),
-    node([rd2qmd-core], sub: [Rdを#linebreak()Markdownに変換], color: warm),
-    arrow(),
+    node([ヘルプDB], sub: [各パッケージ内]),
+    rarrow,
+    node([r-documentation-rs], sub: [Rdを読む], color: warm),
+    rarrow,
+    node([rd2qmd-core], sub: [Markdownに], color: warm),
+    rarrow,
     node([arf], sub: [端末に表示]),
   )
-  #v(0.8em)
-  #feature-list(
-    [ヘルプの検索・本文の取得はRust側。Rコードは評価しない],
-    [なのでRが計算中でも、別の端末から `arf ipc r-help` で#linebreak()検索・取得できる（エージェントにも便利）],
+  #v(1.0em)
+  #items(
+    [ヘルプの検索と表示にRを使わない],
+    [Rが計算中でも別の端末から `arf ipc r-help` で引ける],
   )
-  #v(0.3em)
-  #note([rd2qmdは元々r-polarsのサイト用。Tokyo.R \#121の頃はRからRdを取り出していたが、#linebreak()r-documentation-rs（2026年7月〜）でRを経由しなくてよくなった。])
-  #sources([#source([eitsupi/r-documentation-rs], "https://github.com/eitsupi/r-documentation-rs") · #source([eitsupi/rd2qmd], "https://github.com/eitsupi/rd2qmd")])
+  #refs[#src([eitsupi/r-documentation-rs], "https://github.com/eitsupi/r-documentation-rs") · #src([eitsupi/rd2qmd], "https://github.com/eitsupi/rd2qmd")]
 ]
